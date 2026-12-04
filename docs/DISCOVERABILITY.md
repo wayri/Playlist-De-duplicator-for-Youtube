@@ -25,7 +25,7 @@ Google documents title/summary/description quality and listing metadata as disco
 2. Produce a short real walkthrough of scan, first/last selection and confirmation on a disposable playlist. Match screenshots/video to the shipping version and label sample data. Do not use store approval as evidence of deletion correctness.
 3. If a product homepage is added, give it one useful guide titled “How to remove duplicate videos from a YouTube playlist”, direct Chrome/Firefox install links, screenshots, privacy and troubleshooting. Set it as the Store homepage and request indexing only after ownership verification. No site or Search Console access has been created in this change.
 4. Share a concise demonstration in relevant communities where promotion is permitted. No posts, outreach or review requests have been sent. Ask actual users for honest feedback; never manufacture or incentivize positive ratings.
-5. Compare dashboard impressions, detail views and installs before and after listing changes over a consistent 2–4 week window. Use Store analytics, not extension telemetry. Record a fixed set of queries and locale; do not mistake one search snapshot for a rank trend.
+5. Compare dashboard impressions, detail views and installs before and after listing changes over a consistent 2–4 week window. Measure actual Store analytics and search queries over time where available, rather than extension telemetry. Record a fixed set of queries and locale; do not mistake one search snapshot for a rank trend. Rankings and indexing dates cannot be guaranteed.
 
 ## Product priorities after the small update
 

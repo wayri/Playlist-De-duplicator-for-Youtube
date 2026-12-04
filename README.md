@@ -161,13 +161,17 @@ Near-term work is intentionally kept inside the extension's single purpose: dupl
 
 Install the extension, open the dedicated `youtube.com/playlist?list=...` page, scan, review exact duplicate groups, choose which occurrence to keep, and confirm removal. You must have permission to edit the playlist. Start with a disposable test playlist and review results before using it on a valued collection.
 
-### Are different uploads of the same song duplicates?
+### Can this fix a YouTube playlist?
 
-Only matching YouTube video IDs are treated as duplicates. Similar titles, reuploads, live performances and different recordings remain distinct. Unidentified/private/deleted placeholders are reported and left untouched.
+It can help clean up repeated entries with the same YouTube video ID after you review them. It does not fix all playlist errors. Similar titles, reuploads, live performances and different recordings with different video IDs are not duplicates. Unidentified/private/deleted placeholders are reported and left untouched.
 
-### Does it work with YouTube Music or Firefox?
+### Can this fix a YouTube Music playlist?
 
-The current extension targets regular YouTube playlist pages, not `music.youtube.com`. This branch prepares a Firefox 140+ desktop port using the same narrow permissions. Browser tests and Mozilla signing remain pending; no Firefox Store release is claimed here.
+The extension does not support `music.youtube.com`. If a matching playlist is accessible on regular YouTube and you can edit it, you can scan it there for exact video-ID duplicates. This does not guarantee that a playlist or changes will transfer between platforms. Similar titles or different uploads are not treated as duplicates.
+
+### Does it work with Firefox?
+
+This branch prepares a Firefox 140+ desktop port using the same narrow permissions. Browser tests and Mozilla signing remain pending; no Firefox Store release is claimed here.
 
 ## Contributing
 

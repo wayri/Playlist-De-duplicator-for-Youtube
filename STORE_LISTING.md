@@ -16,7 +16,7 @@ Language: **English**. The existing v1.3.1 Chrome edition is **published**. This
 
 ## Detailed description
 
-Clean exact duplicate video entries out of YouTube™ playlists without an API key or separate Google account connection.
+Clean exact duplicate video entries from regular YouTube™ playlists without an API key or separate Google account connection. The extension does not support `music.youtube.com`.
 
 Playlist Deduper scans the playlist already open in your browser, groups repeated entries by exact YouTube video ID, shows where every copy occurs, and lets you choose what should be removed before anything changes.
 
