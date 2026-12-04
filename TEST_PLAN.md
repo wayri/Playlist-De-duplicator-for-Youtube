@@ -1,4 +1,4 @@
-# Test Plan — Playlist Deduper v1.3.1
+# Test Plan — Playlist Deduper v1.3.2 candidate
 
 Complete this checklist on the exact release commit before Chrome Web Store submission.
 
@@ -99,3 +99,11 @@ Complete this checklist on the exact release commit before Chrome Web Store subm
 - [ ] Privacy policy matches current behavior.
 - [ ] Store screenshots match shipping version.
 - [ ] License/notice files present in source repository/release.
+
+## H. Selected links and Firefox candidate
+
+- [ ] Copy selected links exports one URL per selected duplicate group in playlist order, including selected groups hidden by search, and leaves the playlist unchanged.
+- [ ] Both copy actions show local success/failure beside the report controls; denied clipboard access leaves CSV usable.
+- [ ] Progress from another YouTube tab cannot repaint this popup.
+- [ ] Firefox 140 ESR and current Firefox temporary-load without manifest errors, then pass applicable sections above.
+- [ ] Signed Firefox install/consent/update behavior is verified before claiming AMO availability.

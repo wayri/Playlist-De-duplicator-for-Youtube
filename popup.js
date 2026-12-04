@@ -25,6 +25,8 @@ const els = {
   selectAllBtn: document.querySelector('#selectAllBtn'),
   selectNoneBtn: document.querySelector('#selectNoneBtn'),
   copyBtn: document.querySelector('#copyBtn'),
+  copyLinksBtn: document.querySelector('#copyLinksBtn'),
+  reportStatus: document.querySelector('#reportStatus'),
   exportBtn: document.querySelector('#exportBtn'),
   diagnostics: document.querySelector('#diagnostics'),
   progressWrap: document.querySelector('#progressWrap'),
@@ -90,6 +92,7 @@ function setWorking(value, text = '') {
   els.selectAllBtn.disabled = value;
   els.selectNoneBtn.disabled = value;
   els.copyBtn.disabled = value;
+  els.copyLinksBtn.disabled = value || selectedGroupCount() === 0;
   els.exportBtn.disabled = value;
   updateRemoveEnabled();
   els.progressWrap.classList.toggle('hidden', !value);
@@ -110,6 +113,7 @@ function selectedGroupCount() {
 function updateSelectionSummary() {
   const selectedGroups = selectedGroupCount();
   const selectedCopies = selectedDuplicateCopies();
+  els.copyLinksBtn.disabled = working || selectedGroups === 0;
   const keepText = els.keepMode.value === 'last' ? 'last' : 'first';
 
   els.selectedSummary.textContent = `${selectedGroups} ${selectedGroups === 1 ? 'group' : 'groups'} · ${selectedCopies} to remove`;
@@ -538,12 +542,29 @@ els.selectNoneBtn.addEventListener('click', () => {
   renderDuplicateList();
 });
 
+async function copyText(button, text, description, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    els.reportStatus.textContent = `Copied ${description}.`;
+    button.textContent = 'Copied ✓';
+    setTimeout(() => { button.textContent = label; }, 1100);
+  } catch (_) {
+    els.reportStatus.textContent = `Could not copy ${description}; use Export CSV instead.`;
+  }
+}
+
 els.copyBtn.addEventListener('click', async () => {
-  if (!lastScan) return;
-  await navigator.clipboard.writeText(reportLines().join('\n'));
-  const old = els.copyBtn.textContent;
-  els.copyBtn.textContent = 'Copied ✓';
-  setTimeout(() => { els.copyBtn.textContent = old; }, 1100);
+  if (!lastScan || working) return;
+  await copyText(els.copyBtn, reportLines().join('\n'), 'report', 'Copy report');
+});
+
+els.copyLinksBtn.addEventListener('click', async () => {
+  if (!lastScan || working || !selectedGroupCount()) return;
+  const links = lastScan.groups
+    .filter(group => selectedIds.has(group.videoId))
+    .sort((a, b) => a.positions[0] - b.positions[0])
+    .map(group => `https://www.youtube.com/watch?v=${encodeURIComponent(group.videoId)}`);
+  await copyText(els.copyLinksBtn, links.join('\n'), 'selected duplicate links', 'Copy selected links');
 });
 
 els.exportBtn.addEventListener('click', () => {
@@ -599,8 +620,8 @@ els.cancelBtn.addEventListener('click', async () => {
   setNotice('Stop requested. The current YouTube action may finish first.', 'warn');
 });
 
-chrome.runtime.onMessage.addListener((message) => {
-  if (message?.type !== 'YTPD_PROGRESS') return;
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type !== 'YTPD_PROGRESS' || activeTabId == null || sender?.tab?.id !== activeTabId) return;
   const { phase, current = 0, total = 0, text = '' } = message;
   if (text) els.progressText.textContent = text;
   if (total > 0) {

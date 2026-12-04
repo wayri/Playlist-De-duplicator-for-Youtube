@@ -1,18 +1,18 @@
-# Chrome Web Store Listing Draft — v1.3.1
+# Chrome Web Store Listing Candidate — v1.3.2
 
 ## Item title
 
-**Playlist Deduper for YouTube™**
+**Playlist Deduper: YouTube Duplicate Remover**
 
 ## Summary
 
-Find, review, and safely remove exact duplicate videos from YouTube™ playlists. Local processing, no API key or data upload.
+Remove duplicate videos from YouTube playlists. Review exact matches, keep first or last, and clean selected groups locally.
 
 ## Suggested category
 
 **Tools**
 
-Language: **English**. Submission status: **draft saved, not submitted**. Item ID: `gljlcpejifgfjkehhebekclcgoemggna`.
+Language: **English**. The existing v1.3.1 Chrome edition is **published**. This v1.3.2 wording/source update is **not submitted**. Item ID: `gljlcpejifgfjkehhebekclcgoemggna`.
 
 ## Detailed description
 
@@ -31,6 +31,7 @@ Playlist Deduper scans the playlist already open in your browser, groups repeate
 - Keep the first or last playlist occurrence.
 - Search and sort duplicate groups.
 - Copy a report or export CSV.
+- Copy one link per selected duplicate group in playlist order, including selected groups hidden by search.
 - Diagnostics for entries that do not expose a usable video ID.
 - Cancellable, rate-limited cleanup using YouTube's visible playlist menu.
 - Verification after removal.
@@ -99,4 +100,4 @@ The extension locally processes website content required for its single purpose.
 
 “Website content” and “Web history” are checked to disclose local handling of playlist text/links and the current invoked URL/title. No Chrome history API, cross-site visit history, telemetry, or upload is used. Pointer/keyboard events serve only as a cleanup interruption signal; their contents are not recorded. Other data categories are unchecked. All three limited-use certifications reflect the current source. The policy link currently targets the candidate branch; switch it to `main` after merge.
 
-[Open the saved Store draft](https://chrome.google.com/webstore/devconsole/caed2996-856b-4563-92db-e9ed1ff21551/gljlcpejifgfjkehhebekclcgoemggna/edit). This is a publisher dashboard link, not a public installation URL. No live listing URL has been confirmed.
+[Open the saved Store draft](https://chrome.google.com/webstore/devconsole/caed2996-856b-4563-92db-e9ed1ff21551/gljlcpejifgfjkehhebekclcgoemggna/edit). This is a publisher dashboard link. The [confirmed public Chrome install URL](https://chromewebstore.google.com/detail/playlist-deduper-for-yout/gljlcpejifgfjkehhebekclcgoemggna) lists v1.3.1; the new candidate metadata is not live.

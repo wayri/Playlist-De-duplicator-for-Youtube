@@ -123,3 +123,7 @@ Review the final scan. If duplicates remain, possible reasons include:
 - a private/unavailable placeholder with no usable ID.
 
 See `TROUBLESHOOTING.md` for recovery steps.
+
+## Copy selected duplicate links (v1.3.2 candidate)
+
+In **Reports & advanced tools**, **Copy selected links** copies one video link per selected duplicate group in playlist order. Search only changes which rows are visible; selected groups hidden by search are included. This does not export every playlist video or restore removed positions. Use Copy report or Export CSV for a fuller audit record. If clipboard access is denied, the popup shows an error and offers CSV as the fallback. The action does not change the playlist.

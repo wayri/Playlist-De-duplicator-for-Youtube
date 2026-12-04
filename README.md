@@ -1,8 +1,8 @@
-# Playlist Deduper for YouTube™
+# Playlist Deduper for YouTube — remove duplicate videos
 
-A privacy-first Chrome/Chromium extension for finding, reviewing, and safely removing **exact duplicate video entries** from editable YouTube playlists.
+Remove duplicate videos from YouTube playlists with **Playlist Deduper**, a privacy-first Chrome extension. Find exact repeats, review playlist positions, keep the first or last occurrence, and remove only the duplicate groups you choose.
 
-> **Status:** v1.3.1 release candidate · live Chrome regression pending · Manifest V3 · source-available for non-commercial use
+> **Chrome Web Store:** v1.3.1 is published. **GitHub main/offline baseline:** v1.3.0; this branch prepares v1.3.2 with Firefox desktop metadata and report improvements; publication and Firefox validation are pending. Manifest V3 · source-available for non-commercial use.
 
 ## Why this exists
 
@@ -17,13 +17,14 @@ It matches duplicates by **YouTube video ID**, shows their playlist positions, l
 ## Highlights
 
 - Exact duplicate detection by **video ID**, never fuzzy title matching.
-- Lazy-loading scan for long playlists; incomplete scans are labelled partial.
+- Full-playlist lazy loading for long playlists.
 - Fast scan of entries already loaded in the page.
 - Duplicate groups with exact **playlist positions**.
 - Selective cleanup: clean all groups or only the ones you choose.
 - Choose **keep first** or **keep last** occurrence.
 - Search and sort by repeat count, playlist order, or title.
 - Copy a human-readable report or export CSV.
+- In the v1.3.2 candidate, copy one link per selected duplicate group in playlist order, with visible recovery if clipboard access fails.
 - Diagnostics for private/deleted/unidentified placeholders.
 - Explicit confirmation before any playlist modification.
 - Rate-limited and cancellable cleanup.
@@ -33,19 +34,17 @@ It matches duplicates by **YouTube video ID**, shows their playlist positions, l
 
 ## Get it
 
-**Candidate downloads (available publicly after publication):** [v1.3.1 offline ZIP](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/releases/download/v1.3.1/playlist-deduper-for-youtube-v1.3.1-offline.zip) — extract it and load the included `Playlist-Deduper-for-YouTube` folder from `chrome://extensions`. The [Store ZIP](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/releases/download/v1.3.1/playlist-deduper-for-youtube-v1.3.1-store.zip) and [source ZIP](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/releases/download/v1.3.1/playlist-deduper-for-youtube-v1.3.1-source.zip) will be attached alongside SHA-256 checksums. Until the live regression gate passes, v1.3.1 remains a draft. The [latest published baseline is v1.3.0](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/releases/tag/v1.3.0).
+**[Install Playlist Deduper from the Chrome Web Store](https://chromewebstore.google.com/detail/playlist-deduper-for-yout/gljlcpejifgfjkehhebekclcgoemggna)** — the published Chrome edition receives Store updates automatically.
+
+**Manual GitHub install:** download the latest `*-offline.zip` from [GitHub Releases](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/releases/latest), extract it, then load the included extension folder from `chrome://extensions`.
 
 [Full installation, update, and uninstall guide](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-> Chrome Web Store submission is pending. Until it is approved, the GitHub offline package uses Chrome's standard **Load unpacked** flow.
+> The Store edition is available. Offline GitHub ZIPs use **Load unpacked** and require manual updates. Firefox has not been released. The prepared desktop port still needs browser validation and Mozilla signing; see [Firefox release notes](docs/FIREFOX.md).
 
 ## Screenshots
 
-Actual extension UI with a local test playlist fixture; not a live account capture.
-
-![Scan](store-assets/screenshots/01-scan.png)
-![Review](store-assets/screenshots/02-review.png)
-![Cleanup](store-assets/screenshots/03-cleanup.png)
+See the [published Store screenshots](https://chromewebstore.google.com/detail/playlist-deduper-for-yout/gljlcpejifgfjkehhebekclcgoemggna). The screenshots show the extension interface with clearly disclosed local demonstration playlist data.
 
 ## Install locally
 
@@ -56,7 +55,7 @@ Actual extension UI with a local test playlist fixture; not a live account captu
 3. Open `chrome://extensions`.
 4. Enable **Developer mode**.
 5. Click **Load unpacked**.
-6. Select the extracted `Playlist-Deduper-for-YouTube` folder containing `manifest.json`.
+6. Select the folder containing `manifest.json`.
 7. Pin **Playlist Deduper** from Chrome's extensions menu.
 8. Open a YouTube playlist you can edit and click the extension.
 
@@ -89,9 +88,9 @@ For a detailed walkthrough, see [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md). For 
 
 The extension does **not** call a private YouTube deletion endpoint. It operates the visible playlist-item menu in the currently open page.
 
-Cleanup is bound to the reviewed playlist and scan snapshot. Operations are locked while active; stale context, a changed survivor, or an ambiguous menu causes cleanup to stop. Before clicking a destructive menu command, it accepts only the English exact commands “Remove from playlist” or “Remove from <current playlist title>”. If the command cannot be recognized confidently, the extension closes/abandons that action and reports a failure instead of guessing.
+Cleanup is bound to the reviewed playlist and scan. Before clicking a destructive menu command, it checks for one exact English current-playlist removal action and rejects ambiguous menus or changed entries. If the command cannot be recognized confidently, the extension closes/abandons that action and reports a failure instead of guessing.
 
-Full scans rely on page loading heuristics and may be incomplete; review any partial-scan warning. Current live Chrome regression testing remains pending; see [release evidence](docs/releases/v1.3.1-evidence.md).
+This makes cleanup intentionally slower than aggressive automation, but substantially safer.
 
 Read the full model in [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md).
 
@@ -157,6 +156,18 @@ When this happens, the intended behavior is to **fail closed** on destructive ac
 ## Roadmap
 
 Near-term work is intentionally kept inside the extension's single purpose: duplicate discovery, review, cleanup, and safety. Planned/considered improvements are tracked in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
+## Remove duplicate videos from a YouTube playlist
+
+Install the extension, open the dedicated `youtube.com/playlist?list=...` page, scan, review exact duplicate groups, choose which occurrence to keep, and confirm removal. You must have permission to edit the playlist. Start with a disposable test playlist and review results before using it on a valued collection.
+
+### Are different uploads of the same song duplicates?
+
+Only matching YouTube video IDs are treated as duplicates. Similar titles, reuploads, live performances and different recordings remain distinct. Unidentified/private/deleted placeholders are reported and left untouched.
+
+### Does it work with YouTube Music or Firefox?
+
+The current extension targets regular YouTube playlist pages, not `music.youtube.com`. This branch prepares a Firefox 140+ desktop port using the same narrow permissions. Browser tests and Mozilla signing remain pending; no Firefox Store release is claimed here.
 
 ## Contributing
 

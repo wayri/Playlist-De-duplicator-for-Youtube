@@ -1,11 +1,11 @@
 {
   "name": "playlist-deduper-for-youtube",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "private": true,
   "description": "Repository tooling for Playlist Deduper for YouTube",
   "license": "PolyForm-Noncommercial-1.0.0",
   "scripts": {
-    "test": "node scripts/validate.mjs && node --test tests/safety.test.mjs",
+    "test": "node scripts/validate.mjs && node --test tests/safety.test.mjs tests/popup.test.mjs tests/manifest.test.mjs",
     "validate": "node scripts/validate.mjs",
     "package": "node scripts/package.mjs"
   },

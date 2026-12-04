@@ -1,8 +1,8 @@
 # Installation and Updates
 
-Playlist Deduper for YouTube™ currently ships as an offline Chromium extension package. Chrome Web Store installation will be added after the Store listing is approved.
+**[Install the published Chrome edition](https://chromewebstore.google.com/detail/playlist-deduper-for-yout/gljlcpejifgfjkehhebekclcgoemggna)** for normal Store installation and automatic updates. The Store currently lists v1.3.1; GitHub's latest published offline baseline is v1.3.0. This branch prepares v1.3.2 and is not a new release download.
 
-The next candidate is v1.3.1. It remains a draft until the [live regression gate](releases/v1.3.1-evidence.md) passes; candidate download links are not public release links yet. The latest published baseline is [v1.3.0](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/releases/tag/v1.3.0).
+Firefox desktop source preparation is described in [FIREFOX.md](FIREFOX.md). Browser testing and signing remain pending; no Firefox add-on installation URL exists yet.
 
 ## Recommended: install a published GitHub release
 
@@ -51,7 +51,7 @@ chrome://extensions
 
 Turn on **Developer mode** in the upper-right corner.
 
-This is required only while installing the GitHub/offline edition. It will not be necessary once the Chrome Web Store edition is available.
+This is required for loading the GitHub/offline edition. Normal Chrome Web Store installation does not require Developer mode.
 
 ### 5. Load the extension
 
@@ -145,7 +145,7 @@ For ordinary manual installation, use **`*-offline.zip`**.
 
 Modern Chrome intentionally restricts direct installation of arbitrary `.crx` files outside approved distribution mechanisms. Providing a downloaded `.crx` would therefore not give most users a reliable one-click install experience.
 
-Until the Chrome Web Store version is live, **Load unpacked** from the offline release is the most transparent and reliable supported installation path.
+For normal installation use the published Chrome Web Store edition. **Load unpacked** remains the manual installation path for a GitHub/offline build.
 
 ## Troubleshooting installation
 

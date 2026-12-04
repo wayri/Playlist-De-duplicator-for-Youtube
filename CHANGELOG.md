@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.2 — unreleased candidate
+
+- Prepare Firefox 140+ desktop signing identity and explicit no-transmission data disclosure using the shared manifest; browser validation and AMO signing are pending.
+- Propose a clearer duplicate-removal title and summary without permission expansion.
+- Add copying selected duplicate-video links in playlist order, with recovery if clipboard access fails.
+- Ignore progress messages from other YouTube tabs.
+- Correct discoverability documentation to link the confirmed live Chrome v1.3.1 listing and distinguish it from the GitHub offline baseline.
+
 ## 1.3.1 — 2026-11-01
 
 - Bind cleanup to the reviewed playlist and scan snapshot, lock concurrent operations, and refuse stale or ambiguous destructive actions.
