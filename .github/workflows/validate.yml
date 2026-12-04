@@ -19,7 +19,7 @@ jobs:
       - name: Validate repository and extension
         run: npm test
       - name: Build release archives
-        run: ./scripts/package.sh
+        run: bash ./scripts/package.sh
       - name: Inspect release archives
         run: |
           unzip -l dist/playlist-deduper-for-youtube-v*-store.zip
