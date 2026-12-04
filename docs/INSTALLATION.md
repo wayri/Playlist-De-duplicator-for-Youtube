@@ -1,8 +1,10 @@
 # Installation and Updates
 
-Playlist Deduper for YouTube™ currently ships as an offline Chromium extension package. Chrome Web Store installation will be added after the Store listing is approved.
+**[Install the published Chrome edition](https://chromewebstore.google.com/detail/playlist-deduper-for-yout/gljlcpejifgfjkehhebekclcgoemggna)** for normal Store installation and automatic updates. The Store currently lists v1.3.1; GitHub's latest published offline baseline is v1.3.0. This branch prepares v1.3.2 and is not a new release download.
 
-## Recommended: install the GitHub release
+Firefox desktop source preparation is described in [FIREFOX.md](FIREFOX.md). Browser testing and signing remain pending; no Firefox add-on installation URL exists yet.
+
+## Recommended: install a published GitHub release
 
 ### 1. Download
 
@@ -49,7 +51,7 @@ chrome://extensions
 
 Turn on **Developer mode** in the upper-right corner.
 
-This is required only while installing the GitHub/offline edition. It will not be necessary once the Chrome Web Store edition is available.
+This is required for loading the GitHub/offline edition. Normal Chrome Web Store installation does not require Developer mode.
 
 ### 5. Load the extension
 
@@ -94,6 +96,7 @@ To update safely:
 5. Open `chrome://extensions`.
 6. Find Playlist Deduper and click the **Reload** button on its card.
 7. Confirm the displayed version matches the release you downloaded.
+8. Refresh any open YouTube playlist tab, then reopen the popup and scan again. This clears the older injected helper and stale scan state.
 
 Your small UI preferences are stored in `chrome.storage` and normally survive a code-folder update.
 
@@ -133,7 +136,7 @@ Enable the browser's developer mode and use its **Load unpacked** command, then 
 | File | Intended audience | Contents |
 | --- | --- | --- |
 | `*-offline.zip` | Normal GitHub users | Ready-to-extract extension folder plus a short install guide. |
-| `*-store.zip` | Chrome Web Store submission/review | Runtime extension files only, with `manifest.json` at ZIP root. |
+| `*-store.zip` | Chrome Web Store submission/review | Runtime files and required license/notice texts, with `manifest.json` at ZIP root. |
 | `*-source.zip` | Developers/auditors | Complete repository source and documentation for that release. |
 
 For ordinary manual installation, use **`*-offline.zip`**.
@@ -142,7 +145,7 @@ For ordinary manual installation, use **`*-offline.zip`**.
 
 Modern Chrome intentionally restricts direct installation of arbitrary `.crx` files outside approved distribution mechanisms. Providing a downloaded `.crx` would therefore not give most users a reliable one-click install experience.
 
-Until the Chrome Web Store version is live, **Load unpacked** from the offline release is the most transparent and reliable supported installation path.
+For normal installation use the published Chrome Web Store edition. **Load unpacked** remains the manual installation path for a GitHub/offline build.
 
 ## Troubleshooting installation
 

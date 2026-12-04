@@ -2,7 +2,7 @@
 
 Remove duplicate videos from YouTube playlists with **Playlist Deduper**, a privacy-first Chrome extension. Find exact repeats, review playlist positions, keep the first or last occurrence, and remove only the duplicate groups you choose.
 
-> **Chrome Web Store:** v1.3.1 is published. **GitHub main/offline baseline:** v1.3.0; the v1.3.1 source reconciliation remains in [PR #1](https://github.com/wayri/Playlist-De-duplicator-for-Youtube/pull/1). Manifest V3 · source-available for non-commercial use.
+> **Chrome Web Store:** v1.3.1 is published. **GitHub main/offline baseline:** v1.3.0; this branch prepares v1.3.2 with Firefox desktop metadata and report improvements; publication and Firefox validation are pending. Manifest V3 · source-available for non-commercial use.
 
 ## Why this exists
 
@@ -24,6 +24,7 @@ It matches duplicates by **YouTube video ID**, shows their playlist positions, l
 - Choose **keep first** or **keep last** occurrence.
 - Search and sort by repeat count, playlist order, or title.
 - Copy a human-readable report or export CSV.
+- In the v1.3.2 candidate, copy one link per selected duplicate group in playlist order, with visible recovery if clipboard access fails.
 - Diagnostics for private/deleted/unidentified placeholders.
 - Explicit confirmation before any playlist modification.
 - Rate-limited and cancellable cleanup.
@@ -39,7 +40,7 @@ It matches duplicates by **YouTube video ID**, shows their playlist positions, l
 
 [Full installation, update, and uninstall guide](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-> The Store edition is available. Offline GitHub ZIPs use **Load unpacked** and require manual updates. Firefox has not been released; compatibility and signing are being assessed.
+> The Store edition is available. Offline GitHub ZIPs use **Load unpacked** and require manual updates. Firefox has not been released. The prepared desktop port still needs browser validation and Mozilla signing; see [Firefox release notes](docs/FIREFOX.md).
 
 ## Screenshots
 
@@ -87,7 +88,7 @@ For a detailed walkthrough, see [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md). For 
 
 The extension does **not** call a private YouTube deletion endpoint. It operates the visible playlist-item menu in the currently open page.
 
-Before clicking a destructive menu command, it checks the visible command text against a conservative set of known “remove from playlist” patterns. If the command cannot be recognized confidently, the extension closes/abandons that action and reports a failure instead of guessing.
+Cleanup is bound to the reviewed playlist and scan. Before clicking a destructive menu command, it checks for one exact English current-playlist removal action and rejects ambiguous menus or changed entries. If the command cannot be recognized confidently, the extension closes/abandons that action and reports a failure instead of guessing.
 
 This makes cleanup intentionally slower than aggressive automation, but substantially safer.
 
@@ -160,13 +161,17 @@ Near-term work is intentionally kept inside the extension's single purpose: dupl
 
 Install the extension, open the dedicated `youtube.com/playlist?list=...` page, scan, review exact duplicate groups, choose which occurrence to keep, and confirm removal. You must have permission to edit the playlist. Start with a disposable test playlist and review results before using it on a valued collection.
 
-### Are different uploads of the same song duplicates?
+### Can this fix a YouTube playlist?
 
-Only matching YouTube video IDs are treated as duplicates. Similar titles, reuploads, live performances and different recordings remain distinct. Unidentified/private/deleted placeholders are reported and left untouched.
+It can help clean up repeated entries with the same YouTube video ID after you review them. It does not fix all playlist errors. Similar titles, reuploads, live performances and different recordings with different video IDs are not duplicates. Unidentified/private/deleted placeholders are reported and left untouched.
 
-### Does it work with YouTube Music or Firefox?
+### Can this fix a YouTube Music playlist?
 
-The current extension targets regular YouTube playlist pages, not `music.youtube.com`. A Firefox desktop port is being assessed; no Firefox Store release is claimed here.
+The extension does not support `music.youtube.com`. If a matching playlist is accessible on regular YouTube and you can edit it, you can scan it there for exact video-ID duplicates. This does not guarantee that a playlist or changes will transfer between platforms. Similar titles or different uploads are not treated as duplicates.
+
+### Does it work with Firefox?
+
+This branch prepares a Firefox 140+ desktop port using the same narrow permissions. Browser tests and Mozilla signing remain pending; no Firefox Store release is claimed here.
 
 ## Contributing
 

@@ -163,10 +163,13 @@
       <summary>Reports &amp; advanced tools</summary>
       <div class="moreToolsBody">
         <p>Save a record before cleanup or inspect the scan outside the extension.</p>
+        <p>Selected links contain one link per selected duplicate group, including groups hidden by search; they are not a full playlist backup.</p>
         <div class="reportActions">
+          <button id="copyLinksBtn" class="smallBtn" aria-label="Copy selected duplicate links" title="Copy selected duplicate links" disabled>Copy selected links</button>
           <button id="copyBtn" class="smallBtn">Copy report</button>
           <button id="exportBtn" class="smallBtn">Export CSV</button>
         </div>
+        <p id="reportStatus" aria-live="polite"></p>
       </div>
     </details>
 

@@ -25,6 +25,8 @@ const els = {
   selectAllBtn: document.querySelector('#selectAllBtn'),
   selectNoneBtn: document.querySelector('#selectNoneBtn'),
   copyBtn: document.querySelector('#copyBtn'),
+  copyLinksBtn: document.querySelector('#copyLinksBtn'),
+  reportStatus: document.querySelector('#reportStatus'),
   exportBtn: document.querySelector('#exportBtn'),
   diagnostics: document.querySelector('#diagnostics'),
   progressWrap: document.querySelector('#progressWrap'),
@@ -47,6 +49,7 @@ let currentState = null;
 let lastScan = null;
 let working = false;
 let selectedIds = new Set();
+let busyPoll = null;
 
 function setNotice(text, kind = 'neutral') {
   els.pageState.textContent = text;
@@ -89,6 +92,7 @@ function setWorking(value, text = '') {
   els.selectAllBtn.disabled = value;
   els.selectNoneBtn.disabled = value;
   els.copyBtn.disabled = value;
+  els.copyLinksBtn.disabled = value || selectedGroupCount() === 0;
   els.exportBtn.disabled = value;
   updateRemoveEnabled();
   els.progressWrap.classList.toggle('hidden', !value);
@@ -109,6 +113,7 @@ function selectedGroupCount() {
 function updateSelectionSummary() {
   const selectedGroups = selectedGroupCount();
   const selectedCopies = selectedDuplicateCopies();
+  els.copyLinksBtn.disabled = working || selectedGroups === 0;
   const keepText = els.keepMode.value === 'last' ? 'last' : 'first';
 
   els.selectedSummary.textContent = `${selectedGroups} ${selectedGroups === 1 ? 'group' : 'groups'} · ${selectedCopies} to remove`;
@@ -251,7 +256,7 @@ function renderDuplicateList() {
 }
 
 function renderScanMeta(scan) {
-  const modeText = scan.scanMode === 'full' ? 'Full scan' : 'Quick scan';
+  const modeText = scan.scanMode === 'full' ? 'Full scan' : 'Partial scan';
   const largest = scan.largestGroupCount > 1 ? ` · max ${scan.largestGroupCount}×` : '';
   els.scanMeta.textContent = `${modeText} · ${scan.identifiedCount} identified${largest}`;
   els.scanStatusBadge.textContent = scan.scanMode === 'full' ? 'Full scan complete' : 'Partial scan';
@@ -395,9 +400,37 @@ async function initialize() {
 
     setNotice('Ready. A full scan is recommended before removing anything.', 'ok');
     if (currentState.lastScan) renderScan(currentState.lastScan);
+    if (currentState.operation) showActiveOperation(currentState.operation);
   } catch (err) {
     setNotice('Reload the YouTube™ tab once after installing or updating the extension, then reopen it.', 'error');
   }
+}
+
+function showActiveOperation(operation) {
+  const label = operation.kind === 'remove' ? 'Cleanup' : operation.kind === 'load' ? 'Full scan' : 'Scan';
+  setWorking(true, `${label} is running in this tab…`);
+  els.scanStatusBadge.textContent = 'Working…';
+  els.scanStatusBadge.className = 'statusBadge warn';
+  setNotice(operation.cancelled ? 'Stop requested. Waiting for the current action.' :
+    `${label} is running. You can stop it here.`, 'warn');
+  if (busyPoll) clearTimeout(busyPoll);
+  busyPoll = setTimeout(async () => {
+    try {
+      const state = await send({ type: 'YTPD_GET_STATE' });
+      if (state.operation) {
+        showActiveOperation(state.operation);
+      } else {
+        currentState = state;
+        renderScan(state.lastScan);
+        setWorking(false);
+        setNotice(operation.cancelled ? 'Operation stopped. Run a scan before continuing.' :
+          'Operation finished. Review the current scan before continuing.', 'neutral');
+      }
+    } catch (err) {
+      setWorking(false);
+      setNotice(err.message || 'Could not check the operation. Reopen the popup.', 'error');
+    }
+  }, 900);
 }
 
 async function runScan(loadAll) {
@@ -442,7 +475,8 @@ function reportLines() {
 }
 
 function csvEscape(value) {
-  const string = String(value ?? '');
+  const raw = String(value ?? '');
+  const string = /^[\s\uFEFF]*[=+\-@]/u.test(raw) ? `'${raw}` : raw;
   return `"${string.replace(/"/g, '""')}"`;
 }
 
@@ -508,12 +542,29 @@ els.selectNoneBtn.addEventListener('click', () => {
   renderDuplicateList();
 });
 
+async function copyText(button, text, description, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    els.reportStatus.textContent = `Copied ${description}.`;
+    button.textContent = 'Copied ✓';
+    setTimeout(() => { button.textContent = label; }, 1100);
+  } catch (_) {
+    els.reportStatus.textContent = `Could not copy ${description}; use Export CSV instead.`;
+  }
+}
+
 els.copyBtn.addEventListener('click', async () => {
-  if (!lastScan) return;
-  await navigator.clipboard.writeText(reportLines().join('\n'));
-  const old = els.copyBtn.textContent;
-  els.copyBtn.textContent = 'Copied ✓';
-  setTimeout(() => { els.copyBtn.textContent = old; }, 1100);
+  if (!lastScan || working) return;
+  await copyText(els.copyBtn, reportLines().join('\n'), 'report', 'Copy report');
+});
+
+els.copyLinksBtn.addEventListener('click', async () => {
+  if (!lastScan || working || !selectedGroupCount()) return;
+  const links = lastScan.groups
+    .filter(group => selectedIds.has(group.videoId))
+    .sort((a, b) => a.positions[0] - b.positions[0])
+    .map(group => `https://www.youtube.com/watch?v=${encodeURIComponent(group.videoId)}`);
+  await copyText(els.copyLinksBtn, links.join('\n'), 'selected duplicate links', 'Copy selected links');
 });
 
 els.exportBtn.addEventListener('click', () => {
@@ -539,7 +590,9 @@ els.removeBtn.addEventListener('click', async () => {
     const result = await send({
       type: 'YTPD_REMOVE_DUPLICATES',
       videoIds: [...selectedIds],
-      keep: els.keepMode.value
+      keep: els.keepMode.value,
+      scanToken: lastScan.scanToken,
+      playlistId: lastScan.playlistId
     });
     if (!result?.ok) throw new Error(result?.error || 'Removal failed.');
 
@@ -567,8 +620,8 @@ els.cancelBtn.addEventListener('click', async () => {
   setNotice('Stop requested. The current YouTube action may finish first.', 'warn');
 });
 
-chrome.runtime.onMessage.addListener((message) => {
-  if (message?.type !== 'YTPD_PROGRESS') return;
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type !== 'YTPD_PROGRESS' || activeTabId == null || sender?.tab?.id !== activeTabId) return;
   const { phase, current = 0, total = 0, text = '' } = message;
   if (text) els.progressText.textContent = text;
   if (total > 0) {
